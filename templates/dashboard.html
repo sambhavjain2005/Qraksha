@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QRaksha Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+    <header>
+        <h2>QR<span>aksha</span></h2>
+
+        <form action="/logout" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit">Logout</button>
+        </form>
+    </header>
+
+    <main>
+
+        <h1>Welcome, {{ name }}!</h1>
+        <p>Create your emergency QR profile.</p>
+
+        <div class="dashboard">
+
+            <div class="profile-box">
+
+                <h2>Emergency Details</h2>
+
+                <form action="/save-profile" method="POST">
+
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <label>Full Name</label>
+                    <input type="text" name="full_name"
+                    value="{{ profile.full_name if profile else name }}"
+                    maxlength="100" required>
+
+                    <label>Blood Group</label>
+
+                    <select name="blood_group">
+
+                        <option value="">Select Blood Group</option>
+
+                        {% for group in ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] %}
+
+                        <option value="{{ group }}"
+                        {% if profile and profile.blood_group == group %}selected{% endif %}>
+                            {{ group }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <label>Emergency Contact Name</label>
+                    <input type="text" name="emergency_name"
+                    value="{{ profile.emergency_name if profile else '' }}"
+                    maxlength="100" required>
+
+                    <label>Emergency Contact Number</label>
+                    <input type="tel" name="emergency_phone"
+                    value="{{ profile.emergency_phone if profile else '' }}"
+                    maxlength="15" required>
+
+                    <label>Medical Information (Optional)</label>
+                    <textarea name="medical_info" maxlength="500"
+                    placeholder="Allergies or important medical information">{{ profile.medical_info if profile else '' }}</textarea>
+
+                    <div class="consent">
+
+                        <input type="checkbox" name="consent" required>
+
+                        <p>I agree to make these details public through my QR code and have permission from my emergency contact.</p>
+
+                    </div>
+
+                    <button type="submit" class="save-btn">
+                        Save & Generate QR
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="qr-box">
+
+                <h2>Your Emergency QR</h2>
+
+                {% if profile %}
+
+                    <img src="/qr-code" alt="Emergency QR Code">
+
+                    <a href="/qr-code?download=1" class="btn">
+                        Download QR Code
+                    </a>
+
+                    <a href="/emergency/{{ profile.qr_token }}"
+                    target="_blank" rel="noopener noreferrer" class="preview">
+                        Preview Emergency Profile
+                    </a>
+
+                {% else %}
+
+                    <p>Fill in your emergency details to generate your QR code.</p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        Developed by Sambhav Jain | QRaksha
+    </footer>
+
+</body>
+</html>

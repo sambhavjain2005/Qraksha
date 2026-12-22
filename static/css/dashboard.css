@@ -1,0 +1,161 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+}
+
+header span {
+    color: #059669;
+}
+
+button, .btn {
+    background: #059669;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+button:hover, .btn:hover {
+    background: #047857;
+}
+
+main {
+    padding: 35px 7%;
+    min-height: 85vh;
+}
+
+main h1 {
+    margin-bottom: 10px;
+}
+
+main p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.profile-box, .qr-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+}
+
+.profile-box h2, .qr-box h2 {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.consent input {
+    width: auto;
+    margin-top: 5px;
+}
+
+.consent p {
+    font-size: 13px;
+}
+
+.save-btn {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.qr-box {
+    text-align: center;
+}
+
+.qr-box img {
+    width: 250px;
+    max-width: 100%;
+    display: block;
+    margin: 20px auto;
+}
+
+.qr-box .btn {
+    display: block;
+    margin: 15px 0;
+}
+
+.preview {
+    display: block;
+    color: #059669;
+    margin-top: 15px;
+}
+
+footer {
+    background: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 768px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 25px 5%;
+    }
+
+    main h1 {
+        font-size: 25px;
+    }
+
+    .profile-box, .qr-box {
+        padding: 20px;
+    }
+}

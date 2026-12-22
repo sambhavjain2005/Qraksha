@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login - QRaksha</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/auth.css') }}">
+
+</head>
+<body>
+
+    <div class="auth-box">
+
+        <a href="/" class="logo">QR<span>aksha</span></a>
+
+        <h2>Welcome Back</h2>
+
+        <p>Login to your QRaksha account.</p>
+
+        <p class="message">{{ message }}</p>
+
+        <form action="/login" method="POST">
+
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <label>Email Address</label>
+
+            <input type="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+
+            <input type="password" name="password"
+                   placeholder="Enter password" required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p>
+            Don't have an account?
+            <a href="/signup">Sign Up</a>
+        </p>
+
+        <a href="/">Back to Home</a>
+
+    </div>
+
+</body>
+</html>

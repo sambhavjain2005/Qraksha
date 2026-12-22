@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="QRaksha is a smart emergency QR code system for personal safety, helmets, school bags and vehicles.">
+
+    <title>QRaksha - One Scan, One Life</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header>
+
+        <a href="/" class="logo">
+            QR<span>aksha</span>
+        </a>
+
+        <button class="menu-button"
+            onclick="toggleMenu()"
+            aria-label="Toggle navigation">
+            &#9776;
+        </button>
+
+        <nav id="navbar">
+
+            <a href="/">Home</a>
+            <a href="#about">About</a>
+            <a href="#working">How It Works</a>
+            <a href="#uses">Use Cases</a>
+            <a href="/login">Login</a>
+
+            <a href="/signup" class="btn">
+                Sign Up
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <p class="tag">
+                SMART EMERGENCY QR SYSTEM
+            </p>
+
+            <h1>
+                One Scan.<br>
+                <span>One Life.</span>
+            </h1>
+
+            <p>
+                QRaksha helps people access essential
+                emergency information through a simple
+                QR code scan when every second matters.
+            </p>
+
+            <a href="/signup" class="btn">
+                Create Your QR
+            </a>
+
+            <a href="#working" class="btn-outline">
+                Learn More
+            </a>
+
+        </div>
+
+
+        <!-- IMAGE SLIDER -->
+
+        <div class="slider">
+
+    <img id="slide"
+        src="{{ url_for('static', filename='images/helmet.png') }}"
+        alt="QRaksha">
+
+    <button class="prev" onclick="previousSlide()">
+        &#10094;
+    </button>
+
+    <button class="next" onclick="nextSlide()">
+        &#10095;
+    </button>
+
+       </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about" id="about">
+
+        <h2>About QRaksha</h2>
+
+        <p>
+            QRaksha is a smart emergency identification
+            platform designed to make important emergency
+            information easily accessible through QR codes.
+        </p>
+
+        <p>
+            Users can create a unique QR code and attach
+            it to their helmets, school bags, scooters
+            or cars. During an emergency, anyone can scan
+            the QR code using a smartphone to access
+            the emergency details shared by the user.
+        </p>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+
+    <section class="working" id="working">
+
+        <h2>How QRaksha Works</h2>
+
+        <p class="subtitle">
+            Three simple steps towards better safety.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="number">01</div>
+                <h3>Create Account</h3>
+                <p>
+                    Register and add your essential
+                    emergency contact information.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="number">02</div>
+                <h3>Generate QR Code</h3>
+                <p>
+                    Generate your unique QR code,
+                    download it and attach it to
+                    your belongings.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="number">03</div>
+                <h3>Scan and Help</h3>
+                <p>
+                    Anyone can scan your QR code
+                    to access your shared emergency
+                    information.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- USE CASES -->
+
+    <section class="uses" id="uses">
+
+        <h2>Where Can You Use QRaksha?</h2>
+
+        <p class="subtitle">
+            Everyday protection for everyday life.
+        </p>
+
+        <div class="use-cards">
+
+            <div class="use-card">
+
+                <img
+                    src="{{ url_for('static', filename='images/helmet.png') }}"
+                    alt="QR code on helmet">
+
+                <h3>Helmets</h3>
+
+                <p>Emergency identification for riders.</p>
+
+            </div>
+
+            <div class="use-card">
+
+                <img
+                    src="{{ url_for('static', filename='images/bag.png') }}"
+                    alt="QR code on school bag">
+
+                <h3>School Bags</h3>
+
+                <p>Quick access to guardian contacts.</p>
+
+            </div>
+
+            <div class="use-card">
+
+                <img
+                    src="{{ url_for('static', filename='images/activa.png') }}"
+                    alt="QR code on scooter">
+
+                <h3>Scooters</h3>
+
+                <p>Emergency assistance for commuters.</p>
+
+            </div>
+
+            <div class="use-card">
+
+                <img
+                    src="{{ url_for('static', filename='images/car.png') }}"
+                    alt="QR code on car">
+
+                <h3>Cars</h3>
+
+                <p>Accessible emergency contact details.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ADVANTAGES -->
+
+    <section class="advantages">
+
+        <h2>Why Choose QRaksha?</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Quick Access</h3>
+                <p>
+                    Access shared emergency details
+                    through a simple QR scan.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Easy to Use</h3>
+                <p>
+                    No special scanning application
+                    required on most modern smartphones.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Affordable Safety</h3>
+                <p>
+                    A simple and low-cost approach
+                    to emergency identification.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta">
+
+        <h2>Your Safety Starts With One Scan.</h2>
+
+        <p>Create your personal emergency QR code.</p>
+
+        <a href="/signup" class="btn">
+            Get Started
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>QRaksha</h2>
+
+        <p>Technology for a Safer Tomorrow.</p>
+
+        <p>Developed by Sambhav Jain</p>
+
+        <p>&copy; 2026 QRaksha. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>

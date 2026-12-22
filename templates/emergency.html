@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Emergency Profile | QRaksha</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+    <header>
+        <h2>QR<span>aksha</span></h2>
+    </header>
+
+    <main>
+
+        <div class="profile-box" style="max-width:500px; margin:auto;">
+
+            <h2 style="color:#dc2626;">Emergency Information</h2>
+
+            <label>Full Name</label>
+            <p>{{ profile.full_name }}</p>
+
+            <label>Blood Group</label>
+            <p>{{ profile.blood_group or 'Not provided' }}</p>
+
+            <label>Emergency Contact</label>
+            <p>{{ profile.emergency_name }}</p>
+
+            <label>Phone Number</label>
+            <p>{{ profile.emergency_phone }}</p>
+
+            <label>Medical Information</label>
+            <p>{{ profile.medical_info or 'Not provided' }}</p>
+
+            <br>
+
+            <a href="tel:{{ profile.emergency_phone }}" class="btn">
+                Call Emergency Contact
+            </a>
+
+            <br><br>
+
+            <p>Information provided by the user and not medically verified.</p>
+
+            <br>
+
+            <p>In a serious emergency, call 112.</p>
+
+        </div>
+
+    </main>
+
+    <footer>
+        QRaksha | One Scan. One Life.
+    </footer>
+
+</body>
+</html>
